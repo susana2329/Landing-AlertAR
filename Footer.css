@@ -68,3 +68,140 @@ footer.ft .ft-bot {
         grid-column: 1/-1
     }
 }
+
+nav .nav-r {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+nav .nbtn {
+    display: none;
+    position: relative;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .25);
+    background: rgba(255, 255, 255, .06);
+    cursor: pointer
+}
+
+nav .nbtn span,
+nav .nbtn::before,
+nav .nbtn::after {
+    content: "";
+    position: absolute;
+    left: 13px;
+    right: 13px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform .25s, opacity .2s, top .25s
+}
+
+nav .nbtn::before {
+    top: 14px
+}
+
+nav .nbtn span {
+    top: 21px
+}
+
+nav .nbtn::after {
+    top: 28px
+}
+
+nav .nbtn[aria-expanded=true] span {
+    opacity: 0
+}
+
+nav .nbtn[aria-expanded=true]::before {
+    top: 21px;
+    transform: rotate(45deg)
+}
+
+nav .nbtn[aria-expanded=true]::after {
+    top: 21px;
+    transform: rotate(-45deg)
+}
+
+nav .nbtn:focus-visible {
+    outline: 3px solid #79A2B8;
+    outline-offset: 3px
+}
+
+nav .links a.dl-m {
+    display: none !important
+}
+
+@keyframes navin {
+    from {
+        opacity: 0;
+        transform: translateY(-8px)
+    }
+}
+
+@media(max-width:960px) {
+    nav .nbtn {
+        display: block
+    }
+
+    nav .links {
+        display: none !important
+    }
+
+    nav .links.open {
+        display: flex !important;
+        position: fixed;
+        left: 0;
+        right: 0;
+        z-index: 70;
+        flex-direction: column;
+        gap: 0;
+        margin: 0;
+        padding: 8px 20px 22px;
+        max-height: calc(100vh - 80px);
+        overflow: auto;
+        background: rgba(2, 21, 40, .97);
+        border-bottom: 1px solid rgba(255, 255, 255, .1);
+        animation: navin .25s ease
+    }
+
+    nav .links.open a {
+        display: block;
+        padding: 15px 6px;
+        font-size: 17px;
+        color: #cfe3ee;
+        border-bottom: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    nav .links.open a:hover {
+        color: #fff
+    }
+}
+
+@media(max-width:400px) {
+    nav .btn.sm {
+        display: none
+    }
+
+    nav .links.open a.dl-m {
+        display: block !important;
+        margin-top: 16px;
+        padding: 14px 20px;
+        border: 0;
+        border-radius: 999px;
+        background: #fff;
+        color: #021528;
+        text-align: center;
+        font-weight: 700
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    nav .links.open {
+        animation: none
+    }
+}
